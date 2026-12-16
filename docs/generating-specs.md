@@ -4,30 +4,30 @@ _How we get to a vendor-neutral, machine-readable object storage spec subset._
 
 **The gist**
 
-- Filter the [AWS S3 smithy spec] down to the operations defined in [tier-1.yml](../tier-1.yml).
-- Write new API docs to be vendor neutral and coherent for that subset.
-- Merge the new docs into the smithy spec.
-- Translate the smithy spec into an openAPI spec for general consumption.
+- Pin a canonical [AWS S3 Smithy spec] snapshot in [provenance.yaml](../provenance.yaml) and filter it down to the operations defined in [tier-1.yaml](../tier-1.yaml).
+- Write vendor-neutral API docs in [`operations/*.md`](../operations/index.md) for that subset.
+- Compile the sliced Smithy structure and Markdown docs into a clean Smithy AST JSON spec (stripping the original upstream documentation).
+- Translate the Smithy spec into an OpenAPI 3.1 YAML spec for general tooling consumption.
 
-Once the baseline spec is agreed: 
+Once the baseline spec is agreed:
 
-- We `test` tools and services against it.
-- We `diff` other api specs against our baseline.
+- We test tools and services against it.
+- We `diff` other API specs against our baseline.
 
 **The layout**
 
 ### `storage` repo
 
-* **`tier-1.yaml`**: Define the allowed operations, parameters, and headers.
-* **`operations/*.md`**: Documentation for each operation.
+* **`provenance.yaml`**: Pins the exact historical source URL, SHA-256 digest, and license used to bootstrap the baseline shapes.
+* **`tier-1.yaml`**: Defines the allowed operations for Tier 1.
+* **`operations/*.md`**: Self-contained Markdown documentation for each operation.
 * **Spec Outputs**: The generated `tier-1.smithy.json` and `tier-1.openapi.yaml`.
 
 ### `storage-spec-cli` repo
 
-* **`bootstrap`**: Extracts a subset of shapes and operations from a source AWS Smithy model.
-* **`compile`**: Combines smithy AST and markdown docs to create new smithy and openapi spec.
-* **`test`**: Record a compatibilty test run for a service.
-* **`diff`**: Compare smithy ASTs.
+* **`bootstrap`**: Fetches the pinned Smithy AST (cached under gitignored `build/cache/`) and scaffolds any missing Markdown files in `operations/`.
+* **`compile`**: Slices the Smithy AST for a tier, replaces upstream documentation traits with local Markdown prose, and outputs Smithy JSON and OpenAPI YAML specs.
+* **`diff`**: Compares two Smithy ASTs and outputs a Markdown compatibility report.
 
 ## Getting started
 
@@ -45,14 +45,14 @@ The `storage-spec` binary is now available globally.
 
 ### Workflow
 
-1. **Bootstrap the smithy AST** - Download and filter based on `tier-1.yaml`. Extracts initial Markdown doc templates under `operations/`:
+1. **Scaffold missing operation docs (`bootstrap`)** — Only needed when adding new operations (e.g. starting Tier 2). Existing edited `.md` files are skipped unless `--force` is passed:
    ```bash
-   storage-spec bootstrap --source ./tier-1.yaml --output ./tier-1.smithy.bare.json --extract-docs ./operations
+   storage-spec bootstrap
    ```
-2. **Refine the docs** - Edit the extracted markdown files in `operations/` to improve the descriptions.
-3. **Compile the Specs** - Merge the bare AST and the md docs into the final Smithy AST and OpenAPI artifacts:
+2. **Refine the docs** — Edit the Markdown files in `operations/` to be vendor-neutral and concise.
+3. **Compile the specs (`compile`)** — Slice the pinned Smithy model and embed `operations/*.md` into the final Smithy AST and OpenAPI artifacts (failing if any shape/member is missing a Markdown heading or has drifting descriptions across shared XML members):
    ```bash
-   storage-spec compile --input ./tier-1.smithy.bare.json --docs ./operations --output-smithy ./tier-1.smithy.json --output-openapi ./tier-1.openapi.yaml
+   storage-spec compile
    ```
 4. **Generate HTML Documentation**
    Builds the OpenAPI YAML into a client-facing HTML document:
@@ -72,7 +72,7 @@ The `storage-spec` binary is now available globally.
 
 * Developer-facing REST representation.
 * **Rationale**: Exposes S3 features to standard API tooling ecosystems (Redocly, Postman, SDK generators).
-* **Limitations**: The S3 API does things that cannot be described in openAPI. See: [openapi-issues.md](./openapi-issues.md)
+* **Limitations**: The S3 API does things that cannot be described in OpenAPI. See: [openapi-issues.md](./openapi-issues.md)
 
 
-[AWS S3 smithy spec]: https://github.com/aws/api-models-aws/tree/main/models/s3/service/2006-03-01
+[AWS S3 Smithy spec]: https://github.com/aws/api-models-aws/tree/main/models/s3/service/2006-03-01

@@ -1,0 +1,5 @@
+# Apache-2.0 attribution for the initial specification baseline.
+# Ongoing changes to Cloud Portable Storage are governed via RFCs in this repository.
+source: https://github.com/aws/api-models-aws/blob/56c1055a791ddd2c85cf079ce0d3efafbba642e0/models/s3/service/2006-03-01/s3-2006-03-01.json
+sha256: 41b2ec5934cd473302a20b1ab16bb1ff6c965886bb39642c6ef81c0e9f458109
+license: Apache-2.0

@@ -138,350 +138,62 @@ A boolean flag indicating whether there are more results than were returned in t
 
 A container element detailing a single in-progress multipart upload session.
 
-Type: Array of [MultipartUpload](shared-shapes.md#schema-multipartupload)
+##### `<UploadId>`
+
+Upload identifier that uniquely identifies the multipart upload.
+
+##### `<Key>`
+
+Key of the object for which the multipart upload was initiated.
+
+##### `<Initiated>`
+
+Timestamp indicating when the multipart upload was initiated.
+
+##### `<StorageClass>`
+
+The storage class used to store the object.
+
+##### `<Owner>`
+
+Specifies the owner of the object being uploaded.
+
+###### `<ID>`
+
+The canonical identifier of the owner.
+
+###### `<DisplayName>`
+
+An optional human-readable display name for the owner. Many storage engines omit this element.
+
+##### `<Initiator>`
+
+Identifies the principal who initiated the multipart upload.
+
+###### `<ID>`
+
+The canonical user or principal identifier of the initiator.
+
+###### `<DisplayName>`
+
+An optional human-readable display name for the initiator. Many storage engines omit this element.
+
+##### `<ChecksumAlgorithm>`
+
+The algorithm used to compute the checksum of the object, if configured.
+
+##### `<ChecksumType>`
+
+The checksum type used to calculate the object's checksum value.
 
 #### `<CommonPrefixes>`
 
 A container listing distinct prefixes grouped by the delimiter parameter.
 
-Type: Array of [CommonPrefix](shared-shapes.md#schema-commonprefix)
+##### `<Prefix>`
+
+The shared key prefix string up to and including the delimiter.
 
 #### `<EncodingType>`
 
 The encoding method used for object keys in the response (such as `url`), if specified in the request. When present, values in the `Delimiter`, `KeyMarker`, `Prefix`, `NextKeyMarker`, and `Key` elements are encoded.
-
-## Smithy Spec
-
-<details>
-
-```json
-{
-  "smithy": "2.0",
-  "shapes": {
-    "com.amazonaws.s3#ListMultipartUploads": {
-      "type": "operation",
-      "input": {
-        "target": "com.amazonaws.s3#ListMultipartUploadsRequest"
-      },
-      "output": {
-        "target": "com.amazonaws.s3#ListMultipartUploadsOutput"
-      },
-      "traits": {
-        "smithy.api#documentation": {
-          "$ref": "#listmultipartuploads"
-        },
-        "smithy.api#examples": [
-          {
-            "title": "List next set of multipart uploads when previous result is truncated",
-            "documentation": "The following example specifies the upload-id-marker and key-marker from previous truncated response to retrieve next setup of multipart uploads.",
-            "input": {
-              "Bucket": "examplebucket",
-              "KeyMarker": "nextkeyfrompreviousresponse",
-              "MaxUploads": 2,
-              "UploadIdMarker": "valuefrompreviousresponse"
-            },
-            "output": {
-              "UploadIdMarker": "",
-              "NextKeyMarker": "someobjectkey",
-              "Bucket": "acl1",
-              "NextUploadIdMarker": "examplelo91lv1iwvWpvCiJWugw2xXLPAD7Z8cJyX9.WiIRgNrdG6Ldsn.9FtS63TCl1Uf5faTB.1U5Ckcbmdw--",
-              "Uploads": [
-                {
-                  "Initiator": {
-                    "DisplayName": "ownder-display-name",
-                    "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  },
-                  "Initiated": "2014-05-01T05:40:58.000Z",
-                  "UploadId": "gZ30jIqlUa.CInXklLQtSMJITdUnoZ1Y5GACB5UckOtspm5zbDMCkPF_qkfZzMiFZ6dksmcnqxJyIBvQMG9X9Q--",
-                  "StorageClass": "STANDARD",
-                  "Key": "JavaFile",
-                  "Owner": {
-                    "DisplayName": "mohanataws",
-                    "ID": "852b113e7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  }
-                },
-                {
-                  "Initiator": {
-                    "DisplayName": "ownder-display-name",
-                    "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  },
-                  "Initiated": "2014-05-01T05:41:27.000Z",
-                  "UploadId": "b7tZSqIlo91lv1iwvWpvCiJWugw2xXLPAD7Z8cJyX9.WiIRgNrdG6Ldsn.9FtS63TCl1Uf5faTB.1U5Ckcbmdw--",
-                  "StorageClass": "STANDARD",
-                  "Key": "JavaFile",
-                  "Owner": {
-                    "DisplayName": "ownder-display-name",
-                    "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  }
-                }
-              ],
-              "KeyMarker": "",
-              "MaxUploads": 2,
-              "IsTruncated": true
-            }
-          },
-          {
-            "title": "To list in-progress multipart uploads on a bucket",
-            "documentation": "The following example lists in-progress multipart uploads on a specific bucket.",
-            "input": {
-              "Bucket": "examplebucket"
-            },
-            "output": {
-              "Uploads": [
-                {
-                  "Initiator": {
-                    "DisplayName": "display-name",
-                    "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  },
-                  "Initiated": "2014-05-01T05:40:58.000Z",
-                  "UploadId": "examplelUa.CInXklLQtSMJITdUnoZ1Y5GACB5UckOtspm5zbDMCkPF_qkfZzMiFZ6dksmcnqxJyIBvQMG9X9Q--",
-                  "StorageClass": "STANDARD",
-                  "Key": "JavaFile",
-                  "Owner": {
-                    "DisplayName": "display-name",
-                    "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  }
-                },
-                {
-                  "Initiator": {
-                    "DisplayName": "display-name",
-                    "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  },
-                  "Initiated": "2014-05-01T05:41:27.000Z",
-                  "UploadId": "examplelo91lv1iwvWpvCiJWugw2xXLPAD7Z8cJyX9.WiIRgNrdG6Ldsn.9FtS63TCl1Uf5faTB.1U5Ckcbmdw--",
-                  "StorageClass": "STANDARD",
-                  "Key": "JavaFile",
-                  "Owner": {
-                    "DisplayName": "display-name",
-                    "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-                  }
-                }
-              ]
-            }
-          }
-        ],
-        "smithy.api#http": {
-          "method": "GET",
-          "uri": "/{Bucket}?uploads",
-          "code": 200
-        }
-      }
-    },
-    "com.amazonaws.s3#ListMultipartUploadsOutput": {
-      "type": "structure",
-      "members": {
-        "Bucket": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#bucket"
-            }
-          }
-        },
-        "KeyMarker": {
-          "target": "com.amazonaws.s3#KeyMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#keymarker"
-            }
-          }
-        },
-        "UploadIdMarker": {
-          "target": "com.amazonaws.s3#UploadIdMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#uploadidmarker"
-            }
-          }
-        },
-        "NextKeyMarker": {
-          "target": "com.amazonaws.s3#NextKeyMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#nextkeymarker"
-            }
-          }
-        },
-        "Prefix": {
-          "target": "com.amazonaws.s3#Prefix",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#prefix"
-            }
-          }
-        },
-        "Delimiter": {
-          "target": "com.amazonaws.s3#Delimiter",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#delimiter"
-            }
-          }
-        },
-        "NextUploadIdMarker": {
-          "target": "com.amazonaws.s3#NextUploadIdMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#nextuploadidmarker"
-            }
-          }
-        },
-        "MaxUploads": {
-          "target": "com.amazonaws.s3#MaxUploads",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#maxuploads"
-            }
-          }
-        },
-        "IsTruncated": {
-          "target": "com.amazonaws.s3#IsTruncated",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#istruncated"
-            }
-          }
-        },
-        "Uploads": {
-          "target": "com.amazonaws.s3#MultipartUploadList",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#upload"
-            },
-            "smithy.api#xmlFlattened": {},
-            "smithy.api#xmlName": "Upload"
-          }
-        },
-        "CommonPrefixes": {
-          "target": "com.amazonaws.s3#CommonPrefixList",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#commonprefixes"
-            },
-            "smithy.api#xmlFlattened": {}
-          }
-        },
-        "EncodingType": {
-          "target": "com.amazonaws.s3#EncodingType",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#encodingtype"
-            }
-          }
-        },
-        "RequestCharged": {
-          "target": "com.amazonaws.s3#RequestCharged",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-charged",
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-request-charged"
-            }
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#output": {},
-        "smithy.api#xmlName": "ListMultipartUploadsResult"
-      }
-    },
-    "com.amazonaws.s3#ListMultipartUploadsRequest": {
-      "type": "structure",
-      "members": {
-        "Bucket": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#path-bucket"
-            },
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            "smithy.rules#contextParam": {
-              "name": "Bucket"
-            }
-          }
-        },
-        "Delimiter": {
-          "target": "com.amazonaws.s3#Delimiter",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-delimiter"
-            },
-            "smithy.api#httpQuery": "delimiter"
-          }
-        },
-        "EncodingType": {
-          "target": "com.amazonaws.s3#EncodingType",
-          "traits": {
-            "smithy.api#httpQuery": "encoding-type",
-            "smithy.api#documentation": {
-              "$ref": "#query-encoding-type"
-            }
-          }
-        },
-        "KeyMarker": {
-          "target": "com.amazonaws.s3#KeyMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-key-marker"
-            },
-            "smithy.api#httpQuery": "key-marker"
-          }
-        },
-        "MaxUploads": {
-          "target": "com.amazonaws.s3#MaxUploads",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-max-uploads"
-            },
-            "smithy.api#httpQuery": "max-uploads"
-          }
-        },
-        "Prefix": {
-          "target": "com.amazonaws.s3#Prefix",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-prefix"
-            },
-            "smithy.api#httpQuery": "prefix",
-            "smithy.rules#contextParam": {
-              "name": "Prefix"
-            }
-          }
-        },
-        "UploadIdMarker": {
-          "target": "com.amazonaws.s3#UploadIdMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-upload-id-marker"
-            },
-            "smithy.api#httpQuery": "upload-id-marker"
-          }
-        },
-        "ExpectedBucketOwner": {
-          "target": "com.amazonaws.s3#AccountId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-expected-bucket-owner"
-            },
-            "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
-          }
-        },
-        "RequestPayer": {
-          "target": "com.amazonaws.s3#RequestPayer",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-payer",
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-request-payer"
-            }
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#input": {}
-      }
-    }
-  }
-}
-```
-
-</details>

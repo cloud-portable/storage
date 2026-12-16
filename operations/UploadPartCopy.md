@@ -149,346 +149,51 @@ Indicates if the request was charged under requester-pays billing rules.
 ### Body: `<CopyPartResult>`
 
 Container for all response elements.
-Type: [CopyPartResult](shared-shapes.md#schema-copypartresult)
 
-## Smithy Spec
+#### `<ETag>`
 
-<details>
+The Entity Tag (ETag) of the copied part.
 
-```json
-{
-  "smithy": "2.0",
-  "shapes": {
-    "com.amazonaws.s3#UploadPartCopy": {
-      "type": "operation",
-      "input": {
-        "target": "com.amazonaws.s3#UploadPartCopyRequest"
-      },
-      "output": {
-        "target": "com.amazonaws.s3#UploadPartCopyOutput"
-      },
-      "traits": {
-        "smithy.api#documentation": {
-          "$ref": "#uploadpartcopy"
-        },
-        "smithy.api#examples": [
-          {
-            "title": "To upload a part by copying byte range from an existing object as data source",
-            "documentation": "The following example uploads a part of a multipart upload by copying a specified byte range from an existing object as data source.",
-            "input": {
-              "Bucket": "examplebucket",
-              "CopySource": "/bucketname/sourceobjectkey",
-              "CopySourceRange": "bytes=1-100000",
-              "Key": "examplelargeobject",
-              "PartNumber": 2,
-              "UploadId": "exampleuoh_10OhKhT7YukE9bjzTPRiuaCotmZM_pFngJFir9OZNrSr5cWa3cq3LZSUsfjI4FI7PkP91We7Nrw--"
-            },
-            "output": {
-              "CopyPartResult": {
-                "LastModified": "2016-12-29T21:44:28.000Z",
-                "ETag": "\"65d16d19e65a7508a51f043180edcc36\""
-              }
-            }
-          },
-          {
-            "title": "To upload a part by copying data from an existing object as data source",
-            "documentation": "The following example uploads a part of a multipart upload by copying data from an existing object as data source.",
-            "input": {
-              "Bucket": "examplebucket",
-              "CopySource": "/bucketname/sourceobjectkey",
-              "Key": "examplelargeobject",
-              "PartNumber": 1,
-              "UploadId": "exampleuoh_10OhKhT7YukE9bjzTPRiuaCotmZM_pFngJFir9OZNrSr5cWa3cq3LZSUsfjI4FI7PkP91We7Nrw--"
-            },
-            "output": {
-              "CopyPartResult": {
-                "LastModified": "2016-12-29T21:24:43.000Z",
-                "ETag": "\"b0c6f0e7e054ab8fa2536a2677f8734d\""
-              }
-            }
-          }
-        ],
-        "smithy.api#http": {
-          "method": "PUT",
-          "uri": "/{Bucket}/{Key+}?x-id=UploadPartCopy",
-          "code": 200
-        },
-        "smithy.rules#staticContextParams": {
-          "DisableS3ExpressSessionAuth": {
-            "value": true
-          }
-        }
-      }
-    },
-    "com.amazonaws.s3#UploadPartCopyOutput": {
-      "type": "structure",
-      "members": {
-        "CopySourceVersionId": {
-          "target": "com.amazonaws.s3#CopySourceVersionId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-copy-source-version-id"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-version-id"
-          }
-        },
-        "CopyPartResult": {
-          "target": "com.amazonaws.s3#CopyPartResult",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#body-copypartresult"
-            },
-            "smithy.api#httpPayload": {}
-          }
-        },
-        "ServerSideEncryption": {
-          "target": "com.amazonaws.s3#ServerSideEncryption",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-server-side-encryption"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption"
-          }
-        },
-        "SSECustomerAlgorithm": {
-          "target": "com.amazonaws.s3#SSECustomerAlgorithm",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-server-side-encryption-customer-algorithm"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
-          }
-        },
-        "SSECustomerKeyMD5": {
-          "target": "com.amazonaws.s3#SSECustomerKeyMD5",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-server-side-encryption-customer-key-md5"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
-          }
-        },
-        "SSEKMSKeyId": {
-          "target": "com.amazonaws.s3#SSEKMSKeyId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-server-side-encryption-aws-kms-key-id"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
-          }
-        },
-        "BucketKeyEnabled": {
-          "target": "com.amazonaws.s3#BucketKeyEnabled",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-server-side-encryption-bucket-key-enabled"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
-          }
-        },
-        "RequestCharged": {
-          "target": "com.amazonaws.s3#RequestCharged",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-charged",
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-request-charged"
-            }
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#output": {}
-      }
-    },
-    "com.amazonaws.s3#UploadPartCopyRequest": {
-      "type": "structure",
-      "members": {
-        "Bucket": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#path-bucket"
-            },
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            "smithy.rules#contextParam": {
-              "name": "Bucket"
-            }
-          }
-        },
-        "CopySource": {
-          "target": "com.amazonaws.s3#CopySource",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source",
-            "smithy.api#required": {}
-          }
-        },
-        "CopySourceIfMatch": {
-          "target": "com.amazonaws.s3#CopySourceIfMatch",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-if-match"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-if-match"
-          }
-        },
-        "CopySourceIfModifiedSince": {
-          "target": "com.amazonaws.s3#CopySourceIfModifiedSince",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-if-modified-since"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-if-modified-since"
-          }
-        },
-        "CopySourceIfNoneMatch": {
-          "target": "com.amazonaws.s3#CopySourceIfNoneMatch",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-if-none-match"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-if-none-match"
-          }
-        },
-        "CopySourceIfUnmodifiedSince": {
-          "target": "com.amazonaws.s3#CopySourceIfUnmodifiedSince",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-if-unmodified-since"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-if-unmodified-since"
-          }
-        },
-        "CopySourceRange": {
-          "target": "com.amazonaws.s3#CopySourceRange",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-range"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-range"
-          }
-        },
-        "Key": {
-          "target": "com.amazonaws.s3#ObjectKey",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#path-key"
-            },
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {}
-          }
-        },
-        "PartNumber": {
-          "target": "com.amazonaws.s3#PartNumber",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-partnumber"
-            },
-            "smithy.api#httpQuery": "partNumber",
-            "smithy.api#required": {}
-          }
-        },
-        "UploadId": {
-          "target": "com.amazonaws.s3#MultipartUploadId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-uploadid"
-            },
-            "smithy.api#httpQuery": "uploadId",
-            "smithy.api#required": {}
-          }
-        },
-        "SSECustomerAlgorithm": {
-          "target": "com.amazonaws.s3#SSECustomerAlgorithm",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-server-side-encryption-customer-algorithm"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
-          }
-        },
-        "SSECustomerKey": {
-          "target": "com.amazonaws.s3#SSECustomerKey",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-server-side-encryption-customer-key"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key"
-          }
-        },
-        "SSECustomerKeyMD5": {
-          "target": "com.amazonaws.s3#SSECustomerKeyMD5",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-server-side-encryption-customer-key-md5"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
-          }
-        },
-        "CopySourceSSECustomerAlgorithm": {
-          "target": "com.amazonaws.s3#CopySourceSSECustomerAlgorithm",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-server-side-encryption-customer-algorithm"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-server-side-encryption-customer-algorithm"
-          }
-        },
-        "CopySourceSSECustomerKey": {
-          "target": "com.amazonaws.s3#CopySourceSSECustomerKey",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-server-side-encryption-customer-key"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-server-side-encryption-customer-key"
-          }
-        },
-        "CopySourceSSECustomerKeyMD5": {
-          "target": "com.amazonaws.s3#CopySourceSSECustomerKeyMD5",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-copy-source-server-side-encryption-customer-key-md5"
-            },
-            "smithy.api#httpHeader": "x-amz-copy-source-server-side-encryption-customer-key-MD5"
-          }
-        },
-        "RequestPayer": {
-          "target": "com.amazonaws.s3#RequestPayer",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-payer",
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-request-payer"
-            }
-          }
-        },
-        "ExpectedBucketOwner": {
-          "target": "com.amazonaws.s3#AccountId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-expected-bucket-owner"
-            },
-            "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
-          }
-        },
-        "ExpectedSourceBucketOwner": {
-          "target": "com.amazonaws.s3#AccountId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-source-expected-bucket-owner"
-            },
-            "smithy.api#httpHeader": "x-amz-source-expected-bucket-owner"
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#input": {}
-      }
-    }
-  }
-}
-```
+#### `<LastModified>`
 
-</details>
+Timestamp indicating when the part was copied.
+
+#### `<ChecksumCRC32>`
+
+The Base64-encoded, 32-bit CRC32 checksum of the part, if calculated.
+
+#### `<ChecksumCRC32C>`
+
+The Base64-encoded, 32-bit CRC32C checksum of the part, if calculated.
+
+#### `<ChecksumCRC64NVME>`
+
+The Base64-encoded, 64-bit CRC64NVME checksum of the part, if calculated.
+
+#### `<ChecksumSHA1>`
+
+The Base64-encoded, 160-bit SHA1 digest of the part, if calculated.
+
+#### `<ChecksumSHA256>`
+
+The Base64-encoded, 256-bit SHA256 digest of the part, if calculated.
+
+#### `<ChecksumSHA512>`
+
+The Base64-encoded, 512-bit SHA512 digest of the part, if calculated.
+
+#### `<ChecksumMD5>`
+
+The Base64-encoded, 128-bit MD5 digest of the part, if calculated.
+
+#### `<ChecksumXXHASH64>`
+
+The Base64-encoded, 64-bit XXHASH64 checksum of the part, if calculated.
+
+#### `<ChecksumXXHASH3>`
+
+The Base64-encoded, 64-bit XXHASH3 checksum of the part, if calculated.
+
+#### `<ChecksumXXHASH128>`
+
+The Base64-encoded, 128-bit XXHASH128 checksum of the part, if calculated.

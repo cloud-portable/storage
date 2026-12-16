@@ -146,17 +146,86 @@ Indicates whether the returned list of parts is truncated. If `true`, more parts
 #### `<Part>`
 
 Container for elements related to a specific part. A response can contain zero or more `Part` elements.
-Type: Array of [Part](shared-shapes.md#schema-part)
+
+##### `<PartNumber>`
+
+Positive integer between 1 and 10,000 identifying the part.
+
+##### `<LastModified>`
+
+Timestamp indicating when the part was uploaded.
+
+##### `<ETag>`
+
+Entity tag returned when the part was uploaded.
+
+##### `<Size>`
+
+Size in bytes of the uploaded part data.
+
+##### `<ChecksumCRC32>`
+
+The Base64-encoded, 32-bit CRC32 checksum of the part, if uploaded with CRC32 integrity verification.
+
+##### `<ChecksumCRC32C>`
+
+The Base64-encoded, 32-bit CRC32C checksum of the part, if uploaded with CRC32C integrity verification.
+
+##### `<ChecksumCRC64NVME>`
+
+The Base64-encoded, 64-bit CRC64NVME checksum of the part, if uploaded with CRC64NVME integrity verification.
+
+##### `<ChecksumSHA1>`
+
+The Base64-encoded, 160-bit SHA1 digest of the part, if uploaded with SHA1 integrity verification.
+
+##### `<ChecksumSHA256>`
+
+The Base64-encoded, 256-bit SHA256 digest of the part, if uploaded with SHA256 integrity verification.
+
+##### `<ChecksumSHA512>`
+
+The Base64-encoded, 512-bit SHA512 digest of the part, if uploaded with SHA512 integrity verification.
+
+##### `<ChecksumMD5>`
+
+The Base64-encoded, 128-bit MD5 digest of the part, if uploaded with MD5 integrity verification.
+
+##### `<ChecksumXXHASH64>`
+
+The Base64-encoded, 64-bit XXHASH64 checksum of the part, if uploaded with XXHASH64 integrity verification.
+
+##### `<ChecksumXXHASH3>`
+
+The Base64-encoded, 64-bit XXHASH3 checksum of the part, if uploaded with XXHASH3 integrity verification.
+
+##### `<ChecksumXXHASH128>`
+
+The Base64-encoded, 128-bit XXHASH128 checksum of the part, if uploaded with XXHASH128 integrity verification.
 
 #### `<Initiator>`
 
 Identifies the user or account that initiated the multipart upload.
-Type: [Initiator](shared-shapes.md#schema-initiator)
+
+##### `<ID>`
+
+The canonical user or principal identifier of the initiator.
+
+##### `<DisplayName>`
+
+An optional human-readable display name for the initiator. Many storage engines omit this element.
 
 #### `<Owner>`
 
 Identifies the owner of the object once the upload is completed.
-Type: [Owner](shared-shapes.md#schema-owner)
+
+##### `<ID>`
+
+The canonical identifier of the owner.
+
+##### `<DisplayName>`
+
+An optional human-readable display name for the owner. Many storage engines omit this element.
 
 #### `<StorageClass>`
 
@@ -169,327 +238,3 @@ The algorithm used to compute the checksum for the object, if configured.
 #### `<ChecksumType>`
 
 The method used to combine individual part checksums into an object-level checksum.
-
-## Smithy Spec
-
-<details>
-
-```json
-{
-  "smithy": "2.0",
-  "shapes": {
-    "com.amazonaws.s3#ListParts": {
-      "type": "operation",
-      "input": {
-        "target": "com.amazonaws.s3#ListPartsRequest"
-      },
-      "output": {
-        "target": "com.amazonaws.s3#ListPartsOutput"
-      },
-      "traits": {
-        "smithy.api#documentation": {
-          "$ref": "#listparts"
-        },
-        "smithy.api#examples": [
-          {
-            "title": "To list parts of a multipart upload.",
-            "documentation": "The following example lists parts uploaded for a specific multipart upload.",
-            "input": {
-              "Bucket": "examplebucket",
-              "Key": "bigobject",
-              "UploadId": "example7YPBOJuoFiQ9cz4P3Pe6FIZwO4f7wN93uHsNBEw97pl5eNwzExg0LAT2dUN91cOmrEQHDsP3WA60CEg--"
-            },
-            "output": {
-              "Owner": {
-                "DisplayName": "owner-display-name",
-                "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-              },
-              "Initiator": {
-                "DisplayName": "owner-display-name",
-                "ID": "examplee7a2f25102679df27bb0ae12b3f85be6f290b936c4393484be31bebcc"
-              },
-              "Parts": [
-                {
-                  "LastModified": "2016-12-16T00:11:42.000Z",
-                  "PartNumber": 1,
-                  "ETag": "\"d8c2eafd90c266e19ab9dcacc479f8af\"",
-                  "Size": 26246026
-                },
-                {
-                  "LastModified": "2016-12-16T00:15:01.000Z",
-                  "PartNumber": 2,
-                  "ETag": "\"d8c2eafd90c266e19ab9dcacc479f8af\"",
-                  "Size": 26246026
-                }
-              ],
-              "StorageClass": "STANDARD"
-            }
-          }
-        ],
-        "smithy.api#http": {
-          "method": "GET",
-          "uri": "/{Bucket}/{Key+}?x-id=ListParts",
-          "code": 200
-        },
-        "smithy.api#paginated": {
-          "inputToken": "PartNumberMarker",
-          "outputToken": "NextPartNumberMarker",
-          "items": "Parts",
-          "pageSize": "MaxParts"
-        }
-      }
-    },
-    "com.amazonaws.s3#ListPartsOutput": {
-      "type": "structure",
-      "members": {
-        "AbortDate": {
-          "target": "com.amazonaws.s3#AbortDate",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-abort-date"
-            },
-            "smithy.api#httpHeader": "x-amz-abort-date"
-          }
-        },
-        "AbortRuleId": {
-          "target": "com.amazonaws.s3#AbortRuleId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-abort-rule-id"
-            },
-            "smithy.api#httpHeader": "x-amz-abort-rule-id"
-          }
-        },
-        "Bucket": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#bucket"
-            }
-          }
-        },
-        "Key": {
-          "target": "com.amazonaws.s3#ObjectKey",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#key"
-            }
-          }
-        },
-        "UploadId": {
-          "target": "com.amazonaws.s3#MultipartUploadId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#uploadid"
-            }
-          }
-        },
-        "PartNumberMarker": {
-          "target": "com.amazonaws.s3#PartNumberMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#partnumbermarker"
-            }
-          }
-        },
-        "NextPartNumberMarker": {
-          "target": "com.amazonaws.s3#NextPartNumberMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#nextpartnumbermarker"
-            }
-          }
-        },
-        "MaxParts": {
-          "target": "com.amazonaws.s3#MaxParts",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#maxparts"
-            }
-          }
-        },
-        "IsTruncated": {
-          "target": "com.amazonaws.s3#IsTruncated",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#istruncated"
-            }
-          }
-        },
-        "Parts": {
-          "target": "com.amazonaws.s3#Parts",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#part"
-            },
-            "smithy.api#xmlFlattened": {},
-            "smithy.api#xmlName": "Part"
-          }
-        },
-        "Initiator": {
-          "target": "com.amazonaws.s3#Initiator",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#initiator"
-            }
-          }
-        },
-        "Owner": {
-          "target": "com.amazonaws.s3#Owner",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#owner"
-            }
-          }
-        },
-        "StorageClass": {
-          "target": "com.amazonaws.s3#StorageClass",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#storageclass"
-            }
-          }
-        },
-        "RequestCharged": {
-          "target": "com.amazonaws.s3#RequestCharged",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-charged",
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-request-charged"
-            }
-          }
-        },
-        "ChecksumAlgorithm": {
-          "target": "com.amazonaws.s3#ChecksumAlgorithm",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#checksumalgorithm"
-            }
-          }
-        },
-        "ChecksumType": {
-          "target": "com.amazonaws.s3#ChecksumType",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#checksumtype"
-            }
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#output": {},
-        "smithy.api#xmlName": "ListPartsResult"
-      }
-    },
-    "com.amazonaws.s3#ListPartsRequest": {
-      "type": "structure",
-      "members": {
-        "Bucket": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#path-bucket"
-            },
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            "smithy.rules#contextParam": {
-              "name": "Bucket"
-            }
-          }
-        },
-        "Key": {
-          "target": "com.amazonaws.s3#ObjectKey",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#path-key"
-            },
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            "smithy.rules#contextParam": {
-              "name": "Key"
-            }
-          }
-        },
-        "MaxParts": {
-          "target": "com.amazonaws.s3#MaxParts",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-max-parts"
-            },
-            "smithy.api#httpQuery": "max-parts"
-          }
-        },
-        "PartNumberMarker": {
-          "target": "com.amazonaws.s3#PartNumberMarker",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-part-number-marker"
-            },
-            "smithy.api#httpQuery": "part-number-marker"
-          }
-        },
-        "UploadId": {
-          "target": "com.amazonaws.s3#MultipartUploadId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-uploadid"
-            },
-            "smithy.api#httpQuery": "uploadId",
-            "smithy.api#required": {}
-          }
-        },
-        "RequestPayer": {
-          "target": "com.amazonaws.s3#RequestPayer",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-payer",
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-request-payer"
-            }
-          }
-        },
-        "ExpectedBucketOwner": {
-          "target": "com.amazonaws.s3#AccountId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-expected-bucket-owner"
-            },
-            "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
-          }
-        },
-        "SSECustomerAlgorithm": {
-          "target": "com.amazonaws.s3#SSECustomerAlgorithm",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-server-side-encryption-customer-algorithm"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-algorithm"
-          }
-        },
-        "SSECustomerKey": {
-          "target": "com.amazonaws.s3#SSECustomerKey",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-server-side-encryption-customer-key"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key"
-          }
-        },
-        "SSECustomerKeyMD5": {
-          "target": "com.amazonaws.s3#SSECustomerKeyMD5",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-server-side-encryption-customer-key-md5"
-            },
-            "smithy.api#httpHeader": "x-amz-server-side-encryption-customer-key-MD5"
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#input": {}
-      }
-    }
-  }
-}
-```
-
-</details>

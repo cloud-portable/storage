@@ -113,7 +113,57 @@ A boolean flag indicating whether there are more results than were returned in t
 
 Metadata about each object returned.
 
-Type: Array of [Object](shared-shapes.md#schema-object)
+##### `<Key>`
+
+The key name assigned to the object.
+
+##### `<LastModified>`
+
+Timestamp indicating when the object was last modified or created.
+
+##### `<ETag>`
+
+An opaque content identifier (Entity Tag) for the object payload. For single-part plaintext or standard server-side encrypted uploads, this is typically the MD5 digest of the object data; for multipart uploads or custom-key encryption, it is typically a composite hash such as `"<hash>-<parts>"` or an opaque string rather than a plain MD5 digest.
+
+##### `<ChecksumAlgorithm>`
+
+The algorithm used to compute the object's checksum, if configured.
+
+##### `<ChecksumType>`
+
+The checksum type used to calculate the object's checksum value.
+
+##### `<Size>`
+
+Size of the object in bytes.
+
+##### `<StorageClass>`
+
+The storage class used to store the object.
+
+##### `<Owner>`
+
+The owner of the object. Returned only when `fetch-owner=true` is specified in the request.
+
+###### `<ID>`
+
+The canonical identifier of the owner.
+
+###### `<DisplayName>`
+
+An optional human-readable display name for the owner. Many storage engines omit this element.
+
+##### `<RestoreStatus>`
+
+Specifies the archival restoration status of the object when requested via `x-amz-optional-object-attributes`.
+
+###### `<IsRestoreInProgress>`
+
+Indicates whether a restore from archive storage is currently in progress (`true`) or has completed (`false`).
+
+###### `<RestoreExpiryDate>`
+
+Timestamp indicating when the restored temporary copy will expire, populated after restoration has completed.
 
 #### `<Name>`
 
@@ -135,7 +185,9 @@ The maximum number of keys requested in the query.
 
 A container listing distinct prefixes grouped by the delimiter parameter. Each distinct prefix is returned as a `<Prefix>` child element and represents keys that share a common prefix up to the delimiter character. These grouped prefixes act similarly to subdirectories in the path structure.
 
-Type: Array of [CommonPrefix](shared-shapes.md#schema-commonprefix)
+##### `<Prefix>`
+
+The shared key prefix string up to and including the delimiter.
 
 #### `<EncodingType>`
 
@@ -172,310 +224,3 @@ Content-Type: application/xml
 	<Message>The specified bucket does not exist.</Message>
 </Error>
 ```
-
-## Smithy Spec
-
-<details>
-
-```json
-{
-  "smithy": "2.0",
-  "shapes": {
-    "com.amazonaws.s3#ListObjectsV2": {
-      "type": "operation",
-      "input": {
-        "target": "com.amazonaws.s3#ListObjectsV2Request"
-      },
-      "output": {
-        "target": "com.amazonaws.s3#ListObjectsV2Output"
-      },
-      "errors": [
-        {
-          "target": "com.amazonaws.s3#NoSuchBucket"
-        }
-      ],
-      "traits": {
-        "smithy.api#documentation": {
-          "$ref": "#listobjectsv2"
-        },
-        "smithy.api#examples": [
-          {
-            "title": "To get object list",
-            "documentation": "The following example retrieves object list. The request specifies max keys to limit response to include only 2 object keys. ",
-            "input": {
-              "Bucket": "DOC-EXAMPLE-BUCKET",
-              "MaxKeys": 2
-            },
-            "output": {
-              "Name": "DOC-EXAMPLE-BUCKET",
-              "MaxKeys": 2,
-              "Prefix": "",
-              "KeyCount": 2,
-              "NextContinuationToken": "1w41l63U0xa8q7smH50vCxyTQqdxo69O3EmK28Bi5PcROI4wI/EyIJg==",
-              "IsTruncated": true,
-              "Contents": [
-                {
-                  "LastModified": "2014-11-21T19:40:05.000Z",
-                  "ETag": "\"70ee1738b6b21e2c8a43f3a5ab0eee71\"",
-                  "StorageClass": "STANDARD",
-                  "Key": "happyface.jpg",
-                  "Size": 11
-                },
-                {
-                  "LastModified": "2014-05-02T04:51:50.000Z",
-                  "ETag": "\"becf17f89c30367a9a44495d62ed521a-1\"",
-                  "StorageClass": "STANDARD",
-                  "Key": "test.jpg",
-                  "Size": 4192256
-                }
-              ]
-            }
-          }
-        ],
-        "smithy.api#http": {
-          "method": "GET",
-          "uri": "/{Bucket}?list-type=2",
-          "code": 200
-        },
-        "smithy.api#paginated": {
-          "inputToken": "ContinuationToken",
-          "outputToken": "NextContinuationToken",
-          "pageSize": "MaxKeys"
-        }
-      }
-    },
-    "com.amazonaws.s3#ListObjectsV2Output": {
-      "type": "structure",
-      "members": {
-        "IsTruncated": {
-          "target": "com.amazonaws.s3#IsTruncated",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#istruncated"
-            }
-          }
-        },
-        "Contents": {
-          "target": "com.amazonaws.s3#ObjectList",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#contents"
-            },
-            "smithy.api#xmlFlattened": {}
-          }
-        },
-        "Name": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#name"
-            }
-          }
-        },
-        "Prefix": {
-          "target": "com.amazonaws.s3#Prefix",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#prefix"
-            }
-          }
-        },
-        "Delimiter": {
-          "target": "com.amazonaws.s3#Delimiter",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#delimiter"
-            }
-          }
-        },
-        "MaxKeys": {
-          "target": "com.amazonaws.s3#MaxKeys",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#maxkeys"
-            }
-          }
-        },
-        "CommonPrefixes": {
-          "target": "com.amazonaws.s3#CommonPrefixList",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#commonprefixes"
-            },
-            "smithy.api#xmlFlattened": {}
-          }
-        },
-        "EncodingType": {
-          "target": "com.amazonaws.s3#EncodingType",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#encodingtype"
-            }
-          }
-        },
-        "KeyCount": {
-          "target": "com.amazonaws.s3#KeyCount",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#keycount"
-            }
-          }
-        },
-        "ContinuationToken": {
-          "target": "com.amazonaws.s3#Token",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#continuationtoken"
-            }
-          }
-        },
-        "NextContinuationToken": {
-          "target": "com.amazonaws.s3#NextToken",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#nextcontinuationtoken"
-            }
-          }
-        },
-        "StartAfter": {
-          "target": "com.amazonaws.s3#StartAfter",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#startafter"
-            }
-          }
-        },
-        "RequestCharged": {
-          "target": "com.amazonaws.s3#RequestCharged",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-charged",
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-request-charged"
-            }
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#output": {},
-        "smithy.api#xmlName": "ListBucketResult"
-      }
-    },
-    "com.amazonaws.s3#ListObjectsV2Request": {
-      "type": "structure",
-      "members": {
-        "Bucket": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#path-bucket"
-            },
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            "smithy.rules#contextParam": {
-              "name": "Bucket"
-            }
-          }
-        },
-        "Delimiter": {
-          "target": "com.amazonaws.s3#Delimiter",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-delimiter"
-            },
-            "smithy.api#httpQuery": "delimiter"
-          }
-        },
-        "EncodingType": {
-          "target": "com.amazonaws.s3#EncodingType",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-encoding-type"
-            },
-            "smithy.api#httpQuery": "encoding-type"
-          }
-        },
-        "MaxKeys": {
-          "target": "com.amazonaws.s3#MaxKeys",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-max-keys"
-            },
-            "smithy.api#httpQuery": "max-keys"
-          }
-        },
-        "Prefix": {
-          "target": "com.amazonaws.s3#Prefix",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-prefix"
-            },
-            "smithy.api#httpQuery": "prefix",
-            "smithy.rules#contextParam": {
-              "name": "Prefix"
-            }
-          }
-        },
-        "ContinuationToken": {
-          "target": "com.amazonaws.s3#Token",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-continuation-token"
-            },
-            "smithy.api#httpQuery": "continuation-token"
-          }
-        },
-        "FetchOwner": {
-          "target": "com.amazonaws.s3#FetchOwner",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-fetch-owner"
-            },
-            "smithy.api#httpQuery": "fetch-owner"
-          }
-        },
-        "StartAfter": {
-          "target": "com.amazonaws.s3#StartAfter",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#query-start-after"
-            },
-            "smithy.api#httpQuery": "start-after"
-          }
-        },
-        "RequestPayer": {
-          "target": "com.amazonaws.s3#RequestPayer",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-request-payer"
-            },
-            "smithy.api#httpHeader": "x-amz-request-payer"
-          }
-        },
-        "ExpectedBucketOwner": {
-          "target": "com.amazonaws.s3#AccountId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-expected-bucket-owner"
-            },
-            "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
-          }
-        },
-        "OptionalObjectAttributes": {
-          "target": "com.amazonaws.s3#OptionalObjectAttributesList",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-optional-object-attributes"
-            },
-            "smithy.api#httpHeader": "x-amz-optional-object-attributes"
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#input": {}
-      }
-    }
-  }
-}
-```
-
-</details>

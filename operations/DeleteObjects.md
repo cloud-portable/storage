@@ -46,7 +46,33 @@ Indicates the algorithm to use to calculate the checksum for the request body (e
 
 The container for the list of objects to delete and the quiet/verbose mode setting.
 
-Type: [Delete](shared-shapes.md#schema-delete)
+#### `<Object>`
+
+An object entry to delete (up to 1,000 entries per request).
+
+##### `<Key>`
+
+The key name of the object to delete. Characters not supported by XML 1.0 must be escaped.
+
+##### `<VersionId>`
+
+The version ID of the specific object version to delete, if versioning is enabled.
+
+##### `<ETag>`
+
+Performs a conditional delete, deleting the object only if its ETag matches the specified value.
+
+##### `<LastModifiedTime>`
+
+Performs a conditional delete, deleting the object only if its last modified timestamp matches the specified value.
+
+##### `<Size>`
+
+Performs a conditional delete, deleting the object only if its size in bytes matches the specified value.
+
+#### `<Quiet>`
+
+A boolean flag enabling quiet response mode. When set to `true`, successful deletions are omitted from the response and only errors are returned.
 
 ## Response: `200` Success
 
@@ -81,227 +107,38 @@ Indicates if the request was charged under requester-pays billing rules.
 
 A container element indicating a successfully deleted object, including the key, version ID, and version deletion status.
 
-Type: Array of [DeletedObject](shared-shapes.md#schema-deletedobject)
+##### `<Key>`
+
+The key of the deleted object.
+
+##### `<VersionId>`
+
+The version ID of the deleted object, if applicable.
+
+##### `<DeleteMarker>`
+
+Indicates whether the deleted object version was a delete marker (`true`) or not (`false`), or whether a delete marker was created as the current version.
+
+##### `<DeleteMarkerVersionId>`
+
+The version ID of the delete marker created or deleted by the operation, if applicable.
 
 #### `<Error>`
 
 A container element describing an object deletion that encountered an error, including the key, version ID, error code, and error message.
 
-Type: Array of [Error](shared-shapes.md#schema-error)
+##### `<Key>`
 
-## Smithy Spec
+The key of the object that failed to delete.
 
-<details>
+##### `<VersionId>`
 
-```json
-{
-  "smithy": "2.0",
-  "shapes": {
-    "com.amazonaws.s3#DeleteObjects": {
-      "type": "operation",
-      "input": {
-        "target": "com.amazonaws.s3#DeleteObjectsRequest"
-      },
-      "output": {
-        "target": "com.amazonaws.s3#DeleteObjectsOutput"
-      },
-      "traits": {
-        "aws.protocols#httpChecksum": {
-          "requestAlgorithmMember": "ChecksumAlgorithm",
-          "requestChecksumRequired": true
-        },
-        "smithy.api#documentation": {
-          "$ref": "#deleteobjects"
-        },
-        "smithy.api#examples": [
-          {
-            "title": "To delete multiple object versions from a versioned bucket",
-            "documentation": "The following example deletes objects from a bucket. The request specifies object versions. S3 deletes specific object versions and returns the key and versions of deleted objects in the response.",
-            "input": {
-              "Bucket": "examplebucket",
-              "Delete": {
-                "Objects": [
-                  {
-                    "Key": "HappyFace.jpg",
-                    "VersionId": "2LWg7lQLnY41.maGB5Z6SWW.dcq0vx7b"
-                  },
-                  {
-                    "Key": "HappyFace.jpg",
-                    "VersionId": "yoz3HB.ZhCS_tKVEmIOr7qYyyAaZSKVd"
-                  }
-                ],
-                "Quiet": false
-              }
-            },
-            "output": {
-              "Deleted": [
-                {
-                  "VersionId": "yoz3HB.ZhCS_tKVEmIOr7qYyyAaZSKVd",
-                  "Key": "HappyFace.jpg"
-                },
-                {
-                  "VersionId": "2LWg7lQLnY41.maGB5Z6SWW.dcq0vx7b",
-                  "Key": "HappyFace.jpg"
-                }
-              ]
-            }
-          },
-          {
-            "title": "To delete multiple objects from a versioned bucket",
-            "documentation": "The following example deletes objects from a bucket. The bucket is versioned, and the request does not specify the object version to delete. In this case, all versions remain in the bucket and S3 adds a delete marker.",
-            "input": {
-              "Bucket": "examplebucket",
-              "Delete": {
-                "Objects": [
-                  {
-                    "Key": "objectkey1"
-                  },
-                  {
-                    "Key": "objectkey2"
-                  }
-                ],
-                "Quiet": false
-              }
-            },
-            "output": {
-              "Deleted": [
-                {
-                  "DeleteMarkerVersionId": "A._w1z6EFiCF5uhtQMDal9JDkID9tQ7F",
-                  "Key": "objectkey1",
-                  "DeleteMarker": true
-                },
-                {
-                  "DeleteMarkerVersionId": "iOd_ORxhkKe_e8G8_oSGxt2PjsCZKlkt",
-                  "Key": "objectkey2",
-                  "DeleteMarker": true
-                }
-              ]
-            }
-          }
-        ],
-        "smithy.api#http": {
-          "method": "POST",
-          "uri": "/{Bucket}?delete",
-          "code": 200
-        }
-      }
-    },
-    "com.amazonaws.s3#DeleteObjectsOutput": {
-      "type": "structure",
-      "members": {
-        "Deleted": {
-          "target": "com.amazonaws.s3#DeletedObjects",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#deleted"
-            },
-            "smithy.api#xmlFlattened": {}
-          }
-        },
-        "RequestCharged": {
-          "target": "com.amazonaws.s3#RequestCharged",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-charged",
-            "smithy.api#documentation": {
-              "$ref": "#response-header-x-amz-request-charged"
-            }
-          }
-        },
-        "Errors": {
-          "target": "com.amazonaws.s3#Errors",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#error"
-            },
-            "smithy.api#xmlFlattened": {},
-            "smithy.api#xmlName": "Error"
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#output": {},
-        "smithy.api#xmlName": "DeleteResult"
-      }
-    },
-    "com.amazonaws.s3#DeleteObjectsRequest": {
-      "type": "structure",
-      "members": {
-        "Bucket": {
-          "target": "com.amazonaws.s3#BucketName",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#path-bucket"
-            },
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            "smithy.rules#contextParam": {
-              "name": "Bucket"
-            }
-          }
-        },
-        "Delete": {
-          "target": "com.amazonaws.s3#Delete",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#body-delete"
-            },
-            "smithy.api#httpPayload": {},
-            "smithy.api#required": {},
-            "smithy.api#xmlName": "Delete"
-          }
-        },
-        "MFA": {
-          "target": "com.amazonaws.s3#MFA",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-mfa"
-            },
-            "smithy.api#httpHeader": "x-amz-mfa"
-          }
-        },
-        "RequestPayer": {
-          "target": "com.amazonaws.s3#RequestPayer",
-          "traits": {
-            "smithy.api#httpHeader": "x-amz-request-payer",
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-request-payer"
-            }
-          }
-        },
-        "BypassGovernanceRetention": {
-          "target": "com.amazonaws.s3#BypassGovernanceRetention",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-bypass-governance-retention"
-            },
-            "smithy.api#httpHeader": "x-amz-bypass-governance-retention"
-          }
-        },
-        "ExpectedBucketOwner": {
-          "target": "com.amazonaws.s3#AccountId",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-expected-bucket-owner"
-            },
-            "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
-          }
-        },
-        "ChecksumAlgorithm": {
-          "target": "com.amazonaws.s3#ChecksumAlgorithm",
-          "traits": {
-            "smithy.api#documentation": {
-              "$ref": "#header-x-amz-sdk-checksum-algorithm"
-            },
-            "smithy.api#httpHeader": "x-amz-sdk-checksum-algorithm"
-          }
-        }
-      },
-      "traits": {
-        "smithy.api#input": {}
-      }
-    }
-  }
-}
-```
+The version ID of the object that failed to delete, if applicable.
 
-</details>
+##### `<Code>`
+
+The error code identifying the reason the deletion failed.
+
+##### `<Message>`
+
+A human-readable error message describing the deletion failure.

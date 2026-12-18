@@ -1,0 +1,108 @@
+name: Core
+description: The S3 operations and elements every cloud-portable object store must support.
+
+rules: [sigv4, path-style-addressing]
+
+operations:
+  HeadBucket:
+    headers: [x-amz-expected-bucket-owner]
+    response:
+      headers: [x-amz-bucket-arn, x-amz-bucket-location-type, x-amz-bucket-location-name, x-amz-bucket-region, x-amz-access-point-alias]
+      errors: [NotFound]
+
+  ListObjectsV2:
+    headers: [x-amz-request-payer, x-amz-expected-bucket-owner, x-amz-optional-object-attributes]
+    query: [delimiter, encoding-type, max-keys, prefix, continuation-token, fetch-owner, start-after]
+    response:
+      headers: [x-amz-request-charged]
+      xml: [IsTruncated, Contents.Key, Contents.LastModified, Contents.ETag, Contents.ChecksumAlgorithm, Contents.ChecksumType, Contents.Size, Contents.StorageClass, Contents.Owner.DisplayName, Contents.Owner.ID, Contents.RestoreStatus.IsRestoreInProgress, Contents.RestoreStatus.RestoreExpiryDate, Name, Prefix, Delimiter, MaxKeys, CommonPrefixes.Prefix, EncodingType, KeyCount, ContinuationToken, NextContinuationToken, StartAfter]
+      errors: [NoSuchBucket]
+
+  HeadObject:
+    headers: [if-match, if-modified-since, if-none-match, if-unmodified-since, range, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5, x-amz-request-payer, x-amz-expected-bucket-owner, x-amz-checksum-mode]
+    query: [response-cache-control, response-content-disposition, response-content-encoding, response-content-language, response-content-type, response-expires, versionId, partNumber]
+    response:
+      headers: [x-amz-delete-marker, accept-ranges, x-amz-expiration, x-amz-restore, x-amz-archive-status, last-modified, content-length, x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-crc64nvme, x-amz-checksum-sha1, x-amz-checksum-sha256, x-amz-checksum-sha512, x-amz-checksum-md5, x-amz-checksum-xxhash64, x-amz-checksum-xxhash3, x-amz-checksum-xxhash128, x-amz-checksum-type, etag, x-amz-missing-meta, x-amz-version-id, cache-control, content-disposition, content-encoding, content-language, content-type, content-range, expires, x-amz-website-redirect-location, x-amz-server-side-encryption, "x-amz-meta-*", x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-bucket-key-enabled, x-amz-storage-class, x-amz-request-charged, x-amz-replication-status, x-amz-mp-parts-count, x-amz-tagging-count, x-amz-object-lock-mode, x-amz-object-lock-retain-until-date, x-amz-object-lock-legal-hold]
+      errors: [NotFound]
+
+  GetObject:
+    headers: [if-match, if-modified-since, if-none-match, if-unmodified-since, range, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5, x-amz-request-payer, x-amz-expected-bucket-owner, x-amz-checksum-mode]
+    query: [response-cache-control, response-content-disposition, response-content-encoding, response-content-language, response-content-type, response-expires, versionId, partNumber]
+    response:
+      headers: [x-amz-delete-marker, accept-ranges, x-amz-expiration, x-amz-restore, last-modified, content-length, etag, x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-crc64nvme, x-amz-checksum-sha1, x-amz-checksum-sha256, x-amz-checksum-sha512, x-amz-checksum-md5, x-amz-checksum-xxhash64, x-amz-checksum-xxhash3, x-amz-checksum-xxhash128, x-amz-checksum-type, x-amz-missing-meta, x-amz-version-id, cache-control, content-disposition, content-encoding, content-language, content-range, content-type, expires, x-amz-website-redirect-location, x-amz-server-side-encryption, "x-amz-meta-*", x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-bucket-key-enabled, x-amz-storage-class, x-amz-request-charged, x-amz-replication-status, x-amz-mp-parts-count, x-amz-tagging-count, x-amz-object-lock-mode, x-amz-object-lock-retain-until-date, x-amz-object-lock-legal-hold]
+      errors: [InvalidObjectState, NoSuchKey]
+
+  PutObject:
+    headers: [x-amz-acl, cache-control, content-disposition, content-encoding, content-language, content-length, content-md5, content-type, x-amz-sdk-checksum-algorithm, x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-crc64nvme, x-amz-checksum-sha1, x-amz-checksum-sha256, x-amz-checksum-sha512, x-amz-checksum-md5, x-amz-checksum-xxhash64, x-amz-checksum-xxhash3, x-amz-checksum-xxhash128, expires, if-match, if-none-match, x-amz-grant-full-control, x-amz-grant-read, x-amz-grant-read-acp, x-amz-grant-write-acp, x-amz-write-offset-bytes, "x-amz-meta-*", x-amz-server-side-encryption, x-amz-storage-class, x-amz-website-redirect-location, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-context, x-amz-server-side-encryption-bucket-key-enabled, x-amz-request-payer, x-amz-tagging, x-amz-object-lock-mode, x-amz-object-lock-retain-until-date, x-amz-object-lock-legal-hold, x-amz-expected-bucket-owner]
+    response:
+      headers: [x-amz-expiration, etag, x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-crc64nvme, x-amz-checksum-sha1, x-amz-checksum-sha256, x-amz-checksum-sha512, x-amz-checksum-md5, x-amz-checksum-xxhash64, x-amz-checksum-xxhash3, x-amz-checksum-xxhash128, x-amz-checksum-type, x-amz-server-side-encryption, x-amz-version-id, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-context, x-amz-server-side-encryption-bucket-key-enabled, x-amz-object-size, x-amz-request-charged]
+      errors: [EncryptionTypeMismatch, InvalidRequest, InvalidWriteOffset, TooManyParts]
+
+  CopyObject:
+    headers: [x-amz-acl, cache-control, x-amz-checksum-algorithm, content-disposition, content-encoding, content-language, content-type, x-amz-copy-source, x-amz-copy-source-if-match, x-amz-copy-source-if-modified-since, x-amz-copy-source-if-none-match, x-amz-copy-source-if-unmodified-since, expires, x-amz-grant-full-control, x-amz-grant-read, x-amz-grant-read-acp, x-amz-grant-write-acp, if-match, if-none-match, "x-amz-meta-*", x-amz-metadata-directive, x-amz-tagging-directive, x-amz-object-annotation-directive, x-amz-server-side-encryption, x-amz-storage-class, x-amz-website-redirect-location, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-context, x-amz-server-side-encryption-bucket-key-enabled, x-amz-copy-source-server-side-encryption-customer-algorithm, x-amz-copy-source-server-side-encryption-customer-key, x-amz-copy-source-server-side-encryption-customer-key-md5, x-amz-request-payer, x-amz-tagging, x-amz-object-lock-mode, x-amz-object-lock-retain-until-date, x-amz-object-lock-legal-hold, x-amz-expected-bucket-owner, x-amz-source-expected-bucket-owner]
+    response:
+      headers: [x-amz-expiration, x-amz-copy-source-version-id, x-amz-version-id, x-amz-server-side-encryption, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-context, x-amz-server-side-encryption-bucket-key-enabled, x-amz-request-charged]
+      xml: [ETag, LastModified, ChecksumType, ChecksumCRC32, ChecksumCRC32C, ChecksumCRC64NVME, ChecksumSHA1, ChecksumSHA256, ChecksumSHA512, ChecksumMD5, ChecksumXXHASH64, ChecksumXXHASH3, ChecksumXXHASH128]
+      errors: [ObjectNotInActiveTierError]
+
+  DeleteObject:
+    headers: [x-amz-mfa, x-amz-request-payer, x-amz-bypass-governance-retention, x-amz-expected-bucket-owner, if-match, x-amz-if-match-last-modified-time, x-amz-if-match-size]
+    query: [versionId]
+    response:
+      headers: [x-amz-delete-marker, x-amz-version-id, x-amz-request-charged]
+
+  DeleteObjects:
+    headers: [x-amz-mfa, x-amz-request-payer, x-amz-bypass-governance-retention, x-amz-expected-bucket-owner, x-amz-sdk-checksum-algorithm]
+    xml: [Object.Key, Object.VersionId, Object.ETag, Object.LastModifiedTime, Object.Size, Quiet]
+    response:
+      headers: [x-amz-request-charged]
+      xml: [Deleted.Key, Deleted.VersionId, Deleted.DeleteMarker, Deleted.DeleteMarkerVersionId, Error.Key, Error.VersionId, Error.Code, Error.Message]
+
+  CreateMultipartUpload:
+    headers: [x-amz-acl, cache-control, content-disposition, content-encoding, content-language, content-type, expires, x-amz-grant-full-control, x-amz-grant-read, x-amz-grant-read-acp, x-amz-grant-write-acp, "x-amz-meta-*", x-amz-server-side-encryption, x-amz-storage-class, x-amz-website-redirect-location, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-context, x-amz-server-side-encryption-bucket-key-enabled, x-amz-request-payer, x-amz-tagging, x-amz-object-lock-mode, x-amz-object-lock-retain-until-date, x-amz-object-lock-legal-hold, x-amz-expected-bucket-owner, x-amz-checksum-algorithm, x-amz-checksum-type]
+    response:
+      headers: [x-amz-abort-date, x-amz-abort-rule-id, x-amz-server-side-encryption, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-context, x-amz-server-side-encryption-bucket-key-enabled, x-amz-request-charged, x-amz-checksum-algorithm, x-amz-checksum-type]
+      xml: [Bucket, Key, UploadId]
+
+  UploadPart:
+    headers: [content-length, content-md5, x-amz-sdk-checksum-algorithm, x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-crc64nvme, x-amz-checksum-sha1, x-amz-checksum-sha256, x-amz-checksum-sha512, x-amz-checksum-md5, x-amz-checksum-xxhash64, x-amz-checksum-xxhash3, x-amz-checksum-xxhash128, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5, x-amz-request-payer, x-amz-expected-bucket-owner]
+    query: [partNumber, uploadId]
+    response:
+      headers: [x-amz-server-side-encryption, etag, x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-crc64nvme, x-amz-checksum-sha1, x-amz-checksum-sha256, x-amz-checksum-sha512, x-amz-checksum-md5, x-amz-checksum-xxhash64, x-amz-checksum-xxhash3, x-amz-checksum-xxhash128, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-bucket-key-enabled, x-amz-request-charged]
+
+  UploadPartCopy:
+    headers: [x-amz-copy-source, x-amz-copy-source-if-match, x-amz-copy-source-if-modified-since, x-amz-copy-source-if-none-match, x-amz-copy-source-if-unmodified-since, x-amz-copy-source-range, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5, x-amz-copy-source-server-side-encryption-customer-algorithm, x-amz-copy-source-server-side-encryption-customer-key, x-amz-copy-source-server-side-encryption-customer-key-md5, x-amz-request-payer, x-amz-expected-bucket-owner, x-amz-source-expected-bucket-owner]
+    query: [partNumber, uploadId]
+    response:
+      headers: [x-amz-copy-source-version-id, x-amz-server-side-encryption, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key-md5, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-bucket-key-enabled, x-amz-request-charged]
+      xml: [ETag, LastModified, ChecksumCRC32, ChecksumCRC32C, ChecksumCRC64NVME, ChecksumSHA1, ChecksumSHA256, ChecksumSHA512, ChecksumMD5, ChecksumXXHASH64, ChecksumXXHASH3, ChecksumXXHASH128]
+
+  CompleteMultipartUpload:
+    headers: [x-amz-checksum-crc32, x-amz-checksum-crc32c, x-amz-checksum-crc64nvme, x-amz-checksum-sha1, x-amz-checksum-sha256, x-amz-checksum-sha512, x-amz-checksum-md5, x-amz-checksum-xxhash64, x-amz-checksum-xxhash3, x-amz-checksum-xxhash128, x-amz-checksum-type, x-amz-mp-object-size, x-amz-request-payer, x-amz-expected-bucket-owner, if-match, if-none-match, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5]
+    query: [uploadId]
+    xml: [Part.ETag, Part.ChecksumCRC32, Part.ChecksumCRC32C, Part.ChecksumCRC64NVME, Part.ChecksumSHA1, Part.ChecksumSHA256, Part.ChecksumSHA512, Part.ChecksumMD5, Part.ChecksumXXHASH64, Part.ChecksumXXHASH3, Part.ChecksumXXHASH128, Part.PartNumber]
+    response:
+      headers: [x-amz-expiration, x-amz-server-side-encryption, x-amz-version-id, x-amz-server-side-encryption-aws-kms-key-id, x-amz-server-side-encryption-bucket-key-enabled, x-amz-request-charged]
+      xml: [Location, Bucket, Key, ETag, ChecksumCRC32, ChecksumCRC32C, ChecksumCRC64NVME, ChecksumSHA1, ChecksumSHA256, ChecksumSHA512, ChecksumMD5, ChecksumXXHASH64, ChecksumXXHASH3, ChecksumXXHASH128, ChecksumType]
+
+  AbortMultipartUpload:
+    headers: [x-amz-request-payer, x-amz-expected-bucket-owner, x-amz-if-match-initiated-time]
+    query: [uploadId]
+    response:
+      headers: [x-amz-request-charged]
+      errors: [NoSuchUpload]
+
+  ListParts:
+    headers: [x-amz-request-payer, x-amz-expected-bucket-owner, x-amz-server-side-encryption-customer-algorithm, x-amz-server-side-encryption-customer-key, x-amz-server-side-encryption-customer-key-md5]
+    query: [max-parts, part-number-marker, uploadId]
+    response:
+      headers: [x-amz-abort-date, x-amz-abort-rule-id, x-amz-request-charged]
+      xml: [Bucket, Key, UploadId, PartNumberMarker, NextPartNumberMarker, MaxParts, IsTruncated, Part.PartNumber, Part.LastModified, Part.ETag, Part.Size, Part.ChecksumCRC32, Part.ChecksumCRC32C, Part.ChecksumCRC64NVME, Part.ChecksumSHA1, Part.ChecksumSHA256, Part.ChecksumSHA512, Part.ChecksumMD5, Part.ChecksumXXHASH64, Part.ChecksumXXHASH3, Part.ChecksumXXHASH128, Initiator.ID, Initiator.DisplayName, Owner.DisplayName, Owner.ID, StorageClass, ChecksumAlgorithm, ChecksumType]
+
+  ListMultipartUploads:
+    headers: [x-amz-expected-bucket-owner, x-amz-request-payer]
+    query: [delimiter, encoding-type, key-marker, max-uploads, prefix, upload-id-marker]
+    response:
+      headers: [x-amz-request-charged]
+      xml: [Bucket, KeyMarker, UploadIdMarker, NextKeyMarker, Prefix, Delimiter, NextUploadIdMarker, MaxUploads, IsTruncated, Upload.UploadId, Upload.Key, Upload.Initiated, Upload.StorageClass, Upload.Owner.DisplayName, Upload.Owner.ID, Upload.Initiator.ID, Upload.Initiator.DisplayName, Upload.ChecksumAlgorithm, Upload.ChecksumType, CommonPrefixes.Prefix, EncodingType]
+

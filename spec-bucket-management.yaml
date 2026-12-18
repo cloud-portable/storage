@@ -1,0 +1,20 @@
+name: Bucket management
+description: Create, delete and list buckets through the S3 API.
+extends: spec-core.yaml
+
+operations:
+  CreateBucket:
+    headers: [x-amz-acl, x-amz-grant-full-control, x-amz-grant-read, x-amz-grant-read-acp, x-amz-grant-write, x-amz-grant-write-acp, x-amz-bucket-object-lock-enabled, x-amz-object-ownership, x-amz-bucket-namespace]
+    xml: [LocationConstraint, Location.Type, Location.Name, Bucket.DataRedundancy, Bucket.Type, Tags.Tag.Key, Tags.Tag.Value]
+    response:
+      headers: [location, x-amz-bucket-arn]
+      errors: [BucketAlreadyExists, BucketAlreadyOwnedByYou]
+
+  DeleteBucket:
+    headers: [x-amz-expected-bucket-owner]
+
+  ListBuckets:
+    query: [max-buckets, continuation-token, prefix, bucket-region]
+    response:
+      xml: [Buckets.Bucket.Name, Buckets.Bucket.CreationDate, Buckets.Bucket.BucketRegion, Buckets.Bucket.BucketArn, Owner.DisplayName, Owner.ID, ContinuationToken, Prefix]
+

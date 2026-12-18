@@ -21,44 +21,32 @@ To be clear, the goal isn't to attack or remove hyperscalers it is to create a f
 
 Read more on the thinking about this [here](https://www.techpolicy.press/the-path-to-a-sovereign-tech-stack-is-via-a-commodified-tech-stack/)
 
-## Scope
+## What's in it
 
-Conformance is divided into 3 tiers. To be considered "S3 Compatible", a service must fully implement Tier 1.
+**Core** is the part of the S3 API every cloud-portable provider supports. Today it's the 15 Tier 1 operations, and [decisions](decisions/README.md) will narrow it to only the elements that mean the same everywhere:
 
-### Tier 1: Core
+- **Discovery:** `HeadBucket`, `ListObjectsV2`
+- **Objects:** `HeadObject`, `GetObject`, `PutObject`, `CopyObject`, `DeleteObject`, `DeleteObjects`
+- **Multipart uploads:** `CreateMultipartUpload`, `UploadPart`, `UploadPartCopy`, `CompleteMultipartUpload`, `AbortMultipartUpload`, `ListParts`, `ListMultipartUploads`
 
-Object-level operations required to store and retrieve files. It includes:
-*   **Object CRUD**: Create, Read, Update, Delete on objects
-*   **Bucket discovery**: Verify a bucket exists. List objects in a bucket.
-*   **Multipart uploads**: Required to reliably upload large files.
+**Extensions** add opt-in features on top. The first is **Bucket Management**: `CreateBucket`, `DeleteBucket` and `ListBuckets`. Many providers expect buckets to be managed out of band, so most apps shouldn't need it.
 
-See: [rfc-storage-tier-1.md](./rfc-storage-tier-1.md)
+Read next:
 
-### Tier 2: Bucket Management (WIP)
+- [`spec.md`](spec.md) - what a provider must support, and how we choose
+- [`spec-core.yaml`](spec-core.yaml) - exactly which headers, parameters and fields are in Core
+- [`docs/`](docs/index.md) - a provider-neutral reference for each operation, and the rules that apply to all of them
+- [`decisions/`](decisions/README.md) - why each element is in Core or an extension, or was taken out
 
-This tier adds bucket level operations (`CreateBucket`, `DeleteBucket`, `ListBuckets`). Some providers fully support tier 1 but require bucket lifecycles to be managed out-of-band.
-
-### Tier 3: Advanced (Future Work)
-
-It is currently unspecified. This tier will cover advanced features e.g. Object Lifecycles, WORM/Object Lock configurations, Cross-Region Replication, and default Bucket Encryption settings.
-
-## Specification Formats
-
-We provide two machine-readable formats for the specification:
-- **Smithy AST JSON ([tier-1.smithy.json](tier-1.smithy.json))**: The authoritative protocol definition. It represents the exact S3 service shape, including SigV4 query-routing and header traits.
-- (WIP) **OpenAPI 3.1 YAML ([tier-1.openapi.yaml](tier-1.openapi.yaml))**: Generated automatically from the Smithy AST. It is optimized for standard REST client generation, documentation, and mock testing.
-
-> [!NOTE]
-> The OpenAPI specification is provided as a convenience for interoperability (docs, client generation, and mocking). Overloaded HTTP method+path combinations mean the OpenAPI representation cannot describe the API completely. The **Smithy AST remains the authoritative specification**. [Read more](./docs/openapi-issues.md)
-
+The machine-readable spec is generated from those files as Smithy and OpenAPI, in [`dist/`](dist/). The OpenAPI version can't describe S3 completely, [here's why](contributing/openapi-issues.md).
 
 ## Implementors
 
-The following tools and providers already implement portable S3-compatible storage interfaces
+The following tools and providers already implement portable S3-compatible storage interfaces. The ticks come from each provider's own compatibility docs. We're gathering evidence against Core next.
 
 ### Open Source Tools
 
-| Tool | Tier 1 (Core) | Tier 2 (Bucket mgmt) | Documentation |
+| Tool | Core | Bucket Management | Documentation |
 | :--- | :---: | :---: | :--- |
 | **Ceph (RGW)** | ✅ | ✅ | [Ceph S3 API](https://docs.ceph.com/en/latest/radosgw/s3/) |
 | **Garage** | ✅ | ✅ | [Compatibility Matrix](https://garagehq.deuxfleurs.fr/documentation/reference-manual/s3-compatibility/) |
@@ -70,7 +58,7 @@ The following tools and providers already implement portable S3-compatible stora
 
 ### Cloud Services
 
-| Provider | Tier 1 (Core) | Tier 2 (Bucket mgmt) | Documentation |
+| Provider | Core | Bucket Management | Documentation |
 | :--- | :---: | :---: | :--- |
 | **AWS S3** | ✅ | ✅ | [API Reference](https://aws.amazon.com/s3/) |
 | **Backblaze B2** | ✅ | ✅ | [S3 Compatible API](https://www.backblaze.com/docs/cloud-storage-s3-compatible-api) |
@@ -101,13 +89,13 @@ Conversations will be moderated by @deaves and @olizilla until more admins are a
 ## Major Open Questions
 
 As we shape this specification, several key architectural questions are under active debate:
-1. **Presigned URLs**: Where should client-signed URL operations and signature profiles live (e.g., query-parameter authentication)?
+1. **Evidence**: How well does each provider support each part of Core today, and what are the gotchas?
 2. **Conformance Testing Suite**: How should automated validation testing be structured to verify compliance across different engines?
 
 See the full list of open questions and join the debate in [GitHub Issues](https://github.com/cloud-portable/storage/issues).
 
 ## Get involved
 
-- Review [rfc-storage-tier-1.md](./rfc-storage-tier-1.md)
+- Review [spec.md](spec.md) and [spec-core.yaml](spec-core.yaml)
 - Share feedback via [GitHub issues](https://github.com/cloud-portable/storage/issues) and [pull requests](https://github.com/cloud-portable/storage/pulls)
 - Follow the [code of conduct](CODE_OF_CONDUCT.md). Considerate contributions welcome!
